@@ -1,48 +1,81 @@
-# Digital Image Processing Project (Python + Flask)
+# Digital Image Processing Project
 
-A website with four interactive experiments. Click a card, move the sliders, and the Python backend
-recomputes the output images, histograms, metrics and plots. The Python code is in the `dip/` folder.
+A Python and Flask web application for learning and experimenting with digital image processing. Choose an experiment, adjust its controls, and view the resulting images and measurements in your browser.
 
-| # | Topic | Main file |
-|---|-------|-----------|
-| 1 | Image sharpening with the Laplacian (second-order derivative) | `dip/p1_sharpening.py` |
-| 2 | Morphological closing to repair broken characters in scanned documents | `dip/p2_closing.py` |
-| 3 | Seed-based region growing to segment apples / oranges | `dip/p3_region_growing.py` |
-| 4 | Object recognition with geometric moments and Hu invariants | `dip/p4_moments.py` |
+## Features
 
-## Run
+The app contains four interactive experiments:
+
+1. **Laplacian image sharpening** — sharpen grayscale and colour images using second-order derivatives. Adjust the Laplacian kernel, sharpening strength, and gamma. Compare image histograms and measures including MSE, PSNR, SSIM, and sharpness.
+2. **Morphological closing for document repair** — preprocess scanned text with grayscale conversion, Gaussian smoothing, and Otsu or adaptive thresholding, then use morphological closing to reconnect broken character strokes. Explore structuring element settings and compare component and foreground-pixel counts.
+3. **Seed-based region growing** — segment fruit images by selecting a seed pixel and adjusting the colour criterion and tolerance. Inspect the segmentation and compare it with reference masks using IoU and Dice where annotations are available.
+4. **Object recognition with moments** — classify objects using geometric moments and Hu invariant descriptors. The experiment includes preprocessing, descriptor comparisons, nearest-neighbour classification, and recognition metrics.
+
+## Requirements
+
+- Python 3.10 or newer
+- pip
+
+The Python packages used by the app are listed in `requirements.txt`.
+
+## Installation and running
+
+Open a terminal in the project directory and run:
+
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+```powershell
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+```
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install the dependencies and start the Flask app:
+
+```bash
+python -m pip install -r requirements.txt
 python app.py
-# open http://127.0.0.1:5000
-```
-No internet is needed. The `data/` folder is included; if you delete it, it is regenerated on start
-(or run `python -m dip.datasets`).
-
-## Folder layout
-```
-app.py                 Flask server + JSON API
-dip/datasets.py        builds / loads the test images
-dip/utils.py           image encoding + matplotlib dark theme
-dip/p1..p4_*.py        the four algorithms (pure Python / OpenCV / NumPy)
-templates/index.html   page   |   static/style.css, static/app.js   look & behaviour
-data/natural|documents|fruits|objects   test images
 ```
 
-## Test images
-* `data/natural` - 6 real photographs (astronaut, coffee cup, cat, rocket, cameraman, histology) from scikit-image.
-* `data/documents` - 1 real scan (scikit-image `page`) + 5 rendered scans (paper texture, faded toner dropouts,
-  noise, skew, JPEG). Each rendered scan has `<name>_clean.png` (ground-truth text).
-* `data/fruits` - 3 real fruit photographs from Wikimedia Commons with hand-traced reference masks. Image attributions
-  and licenses are in `data/fruits/SOURCES.md`.
-* `data/objects/<class>/` - 5 classes (orange, banana, leaf, key, starfish) x 14 images with random pose.
+Then open <http://127.0.0.1:5000> in your browser. Stop the server with **Ctrl+C** in the terminal.
 
-**Use your own photos:** copy any .jpg/.png into the matching folder and refresh the page. For real fruit photos
-you can add `<name>_gt.png` (white = fruit, drawn by hand) to enable IoU / Dice; for real scans add
-`<name>_clean.png`. Real fruit/object photos on plain backgrounds work best.
+## Project structure
 
-## Requirements checklist
-Project 1: 6 images, original/enhanced, histograms, kernel size / strength / gamma experiments, MSE-PSNR-SSIM, explanation.
-Project 2: 6 documents, original/preprocessed/output, 3 SE shapes x 3 sizes, explanation, object count / foreground pixels / connectivity.
-Project 3: 6 images, original/preprocessed/segmented, tolerance / criterion / seed experiments, comparison with annotation (IoU, Dice), limitations (light, noise, overlap).
-Project 4: 5 categories x 14 images, grayscale + threshold + morphology, moments and Hu features, descriptor comparison, nearest-neighbour classification, accuracy / precision / recall / error, invariance study.
+```text
+app.py                  Flask server and JSON API
+dip/                    Image processing algorithms and dataset helpers
+  p1_sharpening.py      Laplacian sharpening
+  p2_closing.py         Morphological document repair
+  p3_region_growing.py  Seed-based fruit segmentation
+  p4_moments.py         Moment-based object recognition
+  datasets.py           Test image management and generation
+  utils.py              Shared image and plotting helpers
+templates/              HTML page
+static/                 CSS and browser-side JavaScript
+data/                   Sample images and annotations
+requirements.txt        Python dependencies
+```
+
+## Sample data
+
+The `data/` directory contains images for the four experiments: natural photographs, scanned documents, fruit images, and object categories. Some samples are generated by the project; fruit image credits and license details are documented in [`data/fruits/SOURCES.md`](data/fruits/SOURCES.md). The app can regenerate its sample data if the data directory is missing by running:
+
+```bash
+python -m dip.datasets
+```
+
+## Add your own images
+
+Add supported `.jpg` or `.png` images to the data subfolder for the experiment you want to use, then refresh the app. For fruit segmentation, an optional `<image-name>_gt.png` reference mask enables IoU and Dice comparisons. For document repair, an optional `<image-name>_clean.png` reference image enables comparison with the clean text. Plain backgrounds generally work best for fruit and object images.
+
+## Technologies
+
+Python, Flask, OpenCV, NumPy, SciPy, scikit-image, Matplotlib, and Pillow.
