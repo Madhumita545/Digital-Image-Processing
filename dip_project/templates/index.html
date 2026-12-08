@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Image Processing Project</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M14 44l12-16 9 11 6-8 9 13z' fill='%230b1020'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%230b1020'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<header class="top">
+  <a class="brand" href="#" id="brand">
+    <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+      <rect width="64" height="64" rx="15" fill="url(#lg)"/>
+      <path d="M12 46l13-17 10 12 7-9 10 14z" fill="#0b1020"/><circle cx="45" cy="19" r="5.5" fill="#0b1020"/>
+    </svg>
+    <div>
+      <h1>Digital Image Processing Project</h1>
+      <p>Sharpening &middot; Morphology &middot; Segmentation &middot; Moments</p>
+    </div>
+  </a>
+  <nav id="topnav">
+    <button data-nav="home" class="active">Home</button>
+    <button data-nav="1">1 &nbsp;Sharpening</button>
+    <button data-nav="2">2 &nbsp;Closing</button>
+    <button data-nav="3">3 &nbsp;Region growing</button>
+    <button data-nav="4">4 &nbsp;Moments</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============================ HOME ============================ -->
+  <section id="home">
+    <div class="hero">
+      <h2>Digital Image Processing:<br><span class="grad">Methods and Applications</span></h2>
+      <p>Click a project to see its outputs.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card" data-open="1" style="--a:#22d3ee;--a2:#0891b2">
+        <div class="num">01</div>
+        <svg class="ico" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 40c10 0 10-16 20-16s8 12 16 12 8-6 16-6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 20h14M12 28h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Image Sharpening</h3>
+        <p class="tech">Second-order derivative &middot; Laplacian</p>
+        <p>Sharpen images by adding the Laplacian response to the original. Compare histograms and MSE / PSNR / SSIM.</p>
+        <div class="go">Open experiment <b>&rarr;</b></div>
+      </article>
+
+      <article class="card" data-open="2" style="--a:#a78bfa;--a2:#7c3aed">
+        <div class="num">02</div>
+        <svg class="ico" viewBox="0 0 64 64"><text x="6" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="currentColor">Ab</text><path d="M44 18l6 6M50 18l-6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 54h48" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/></svg>
+        <h3>Morphological Closing</h3>
+        <p class="tech">Scanned document restoration</p>
+        <p>Restore small breaks in the characters of scanned documents and compare connectivity before and after.</p>
+        <div class="go">Open experiment <b>&rarr;</b></div>
+      </article>
+
+      <article class="card" data-open="3" style="--a:#fbbf24;--a2:#f97316">
+        <div class="num">03</div>
+        <svg class="ico" viewBox="0 0 64 64"><circle cx="30" cy="38" r="19" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 19c0-7 4-11 11-12-1 7-4 11-11 12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="38" r="3.5" fill="currentColor"/><path d="M30 38h10M30 38l-6-8M30 38l-4 10" stroke="currentColor" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/></svg>
+        <h3>Region Growing</h3>
+        <p class="tech">Seed-based segmentation of fruit</p>
+        <p>Segment an apple or orange from its background from a seed pixel. Get the segmented fruit and its pixel area.</p>
+        <div class="go">Open experiment <b>&rarr;</b></div>
+      </article>
+
+      <article class="card" data-open="4" style="--a:#f472b6;--a2:#db2777">
+        <div class="num">04</div>
+        <svg class="ico" viewBox="0 0 64 64"><path d="M32 6l22 13v26L32 58 10 45V19z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="4" fill="currentColor"/><path d="M32 32l16-10M32 32l-12 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Object Recognition by Moments</h3>
+        <p class="tech">Geometric moments &middot; Hu invariants</p>
+        <p>Recognise objects using moments and Hu invariants, under translation, rotation and scaling.</p>
+        <div class="go">Open experiment <b>&rarr;</b></div>
+      </article>
+    </div>
+
+  </section>
+
+  <!-- ============================ PROJECT PAGE ============================ -->
+  <section id="project" hidden>
+    <div class="phead">
+      <button class="back" id="back">&larr; All projects</button>
+      <div class="ptitle">
+        <span class="pnum" id="pnum">01</span>
+        <div><h2 id="ptitle"></h2><p id="pdesc"></p></div>
+      </div>
+    </div>
+    <div class="panel controls" id="controls"></div>
+    <div id="content" class="content"></div>
+  </section>
+</main>
+
+<footer>Digital Image Processing Project</footer>
+
+<div class="loader" id="loader" hidden><div class="spin"></div><span>Processing&hellip;</span></div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><span>click anywhere to close</span></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
